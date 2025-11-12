@@ -1,0 +1,105 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: travint_db
+    environment:
+      POSTGRES_DB: travint
+      POSTGRES_USER: travint_user
+      POSTGRES_PASSWORD: travint_pass_2024
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - travint_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: travint_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - travint_network
+
+  django:
+    build:
+      context: ./backend/django_app
+      dockerfile: Dockerfile
+    container_name: travint_django
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend/django_app:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://travint_user:travint_pass_2024@postgres:5432/travint
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - travint_network
+
+  fastapi:
+    build:
+      context: ./backend/fastapi_app
+      dockerfile: Dockerfile
+    container_name: travint_fastapi
+    command: uvicorn main:app --host 0.0.0.0 --port 8001 --reload
+    volumes:
+      - ./backend/fastapi_app:/app
+    ports:
+      - "8001:8001"
+    environment:
+      - DATABASE_URL=postgresql://travint_user:travint_pass_2024@postgres:5432/travint
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - travint_network
+
+  celery:
+    build:
+      context: ./backend/django_app
+      dockerfile: Dockerfile
+    container_name: travint_celery
+    command: celery -A config worker -l info
+    volumes:
+      - ./backend/django_app:/app
+    environment:
+      - DATABASE_URL=postgresql://travint_user:travint_pass_2024@postgres:5432/travint
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - travint_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: travint_frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8001
+      - NEXT_PUBLIC_DJANGO_URL=http://localhost:8000
+    depends_on:
+      - django
+      - fastapi
+    networks:
+      - travint_network
+
+volumes:
+  postgres_data:
+
+networks:
+  travint_network:
+    driver: bridge
