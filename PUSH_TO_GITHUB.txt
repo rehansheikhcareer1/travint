@@ -1,0 +1,12 @@
+Quick steps to push to GitHub:
+
+1. Create new repo on GitHub (don't initialize with README)
+
+2. Run these commands:
+   git remote add origin https://github.com/YOUR_USERNAME/travint.git
+   git branch -M main
+   git push -u origin main
+
+3. Done!
+
+Note: Make sure .env files are not committed (already in .gitignore)

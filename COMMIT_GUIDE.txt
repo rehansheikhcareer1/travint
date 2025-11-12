@@ -1,0 +1,27 @@
+Some commit message ideas for natural history:
+
+Initial commits:
+- "initial commit"
+- "setup project structure"
+- "add basic configuration"
+
+Feature commits:
+- "add navbar component"
+- "implement search functionality"
+- "create booking page"
+- "add authentication pages"
+- "implement destination pages"
+
+Fix commits:
+- "fix responsive design issues"
+- "fix navbar z-index"
+- "update styling"
+- "improve mobile layout"
+
+Update commits:
+- "update README"
+- "refactor components"
+- "clean up code"
+- "add comments"
+
+Keep it simple and natural!

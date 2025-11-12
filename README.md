@@ -1,10 +1,10 @@
 # Travint - Travel Booking Platform
 
-A modern travel booking website built with Next.js, Django, and FastAPI.
+A full-stack travel booking website built with Next.js, Django, and FastAPI.
 
-## About This Project
+## About
 
-This is my personal project for a travel booking platform. I wanted to create something that makes travel planning easier and more enjoyable. The idea came from my own experiences of struggling to find good travel deals and information in one place.
+I built this as a personal project to learn full-stack development. The idea was to create a platform where people can easily browse destinations and book travel packages. Started working on it in early January 2025 and it's been a great learning experience.
 
 ## Tech Stack
 
@@ -94,39 +94,26 @@ FastAPI runs on http://localhost:8001
 
 ## What I Learned
 
-Building this project taught me a lot:
-- How to integrate multiple backends (Django + FastAPI)
-- State management in React
-- Creating smooth animations with Framer Motion
-- Building responsive designs
-- User authentication flows
-- Database design for travel bookings
+This project helped me understand:
+- Working with multiple backends (Django + FastAPI)
+- Next.js 14 app router and server components
+- Framer Motion for animations
+- Building responsive UIs with Tailwind
+- User authentication and session management
 
-## Future Plans
+## TODO
 
-Things I want to add:
-- [ ] Payment gateway integration
-- [ ] Real-time booking availability
-- [ ] User reviews and ratings
-- [ ] Admin dashboard
+- [ ] Payment integration (Stripe/Razorpay)
+- [ ] Real booking availability check
+- [ ] User reviews system
+- [ ] Admin panel
 - [ ] Email notifications
-- [ ] Multi-language support
-- [ ] Dark mode
-
-## Known Issues
-
-- Some images are placeholders (need to add real destination photos)
-- Backend API integration is partial (working on it)
-- Need to add proper error handling in some places
+- [ ] Better error handling
 
 ## Contact
 
-If you have any questions or suggestions, feel free to reach out!
-
-**Rehan Sheikh**
-- Email: rehan@example.com
-- GitHub: [Your GitHub]
+Feel free to reach out if you have questions or want to collaborate!
 
 ---
 
-*Note: This is a portfolio project and not a production-ready application. Some features are still in development.*
+*This is a learning project. Some features are still in development.*
